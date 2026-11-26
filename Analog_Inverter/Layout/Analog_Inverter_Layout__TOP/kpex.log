@@ -1,0 +1,61 @@
+[2026-11-18 20:42:20,460] [INFO]    GDS input file passed, running in LVS mode
+[2026-11-18 20:42:20,461] [ERROR]    Can't read GDS file (LVS input) at path Analog_Inverter/Layouts/Analog_Inverter_Layout.gds
+[2026-11-18 20:42:20,476] [SUBPROCESS]    Tool   Found    Effective range
+[2026-11-18 20:42:20,477] [SUBPROCESS]    MAGIC  8.3.685  >=8.3.679
+[2026-11-18 20:44:28,690] [INFO]    GDS input file passed, running in LVS mode
+[2026-11-18 20:44:28,697] [INFO]    No explicit top cell specified, using top cell 'TOP'
+[2026-11-18 20:44:28,698] [INFO]    LVS input schematic not specified (argument --schematic), using dummy schematic
+[2026-11-18 20:44:28,708] [SUBPROCESS]    Tool   Found    Effective range
+[2026-11-18 20:44:28,709] [SUBPROCESS]    MAGIC  8.3.685  >=8.3.679
+[2026-11-18 20:44:28,716] [INFO]    Calling MAGIC
+[2026-11-18 20:44:28,716] [SUBPROCESS]    magic -dnull -noconsole -rcfile /foss/pdks/ihp-sg13g2/libs.tech/magic/ihp-sg13g2.magicrc Analog_Inverter/Layouts/Analog_Inverter_Layout__TOP/magic_CC/TOP_MAGIC_CC_Script.tcl, output file: Analog_Inverter/Layouts/Analog_Inverter_Layout__TOP/magic_CC/TOP_MAGIC_CC_Output.txt
+[2026-11-18 20:44:28,727] [SUBPROCESS]    
+[2026-11-18 20:44:28,728] [SUBPROCESS]    Magic 8.3 revision 685 - Compiled on Thu Oct 15 02:29:39 PM CEST 2026.
+[2026-11-18 20:44:28,728] [SUBPROCESS]    Starting magic under Tcl interpreter
+[2026-11-18 20:44:28,728] [SUBPROCESS]    Using the terminal as the console.
+[2026-11-18 20:44:28,729] [SUBPROCESS]    WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=2048]
+[2026-11-18 20:44:28,729] [SUBPROCESS]    Using NULL graphics device.
+[2026-11-18 20:44:28,749] [SUBPROCESS]    Processing system .magicrc file
+[2026-11-18 20:44:28,754] [SUBPROCESS]    Switching to WIRING tool.
+[2026-11-18 20:44:28,755] [SUBPROCESS]    Switching to NETLIST tool.
+[2026-11-18 20:44:28,755] [SUBPROCESS]    Switching to PICK tool.
+[2026-11-18 20:44:28,755] [SUBPROCESS]    Switching to BOX tool.
+[2026-11-18 20:44:28,756] [SUBPROCESS]    Sourcing design .magicrc for technology ihp-sg13g2 ...
+[2026-11-18 20:44:28,756] [SUBPROCESS]    2 Magic internal units = 1 Lambda
+[2026-11-18 20:44:28,773] [SUBPROCESS]    Input style sg13g2(): scaleFactor=2, multiplier=2
+[2026-11-18 20:44:28,848] [SUBPROCESS]    The following types are not handled by extraction and will be treated as non-electrical types:
+[2026-11-18 20:44:28,848] [SUBPROCESS]        pblock sealcont difffill nemitter hvnemitter hvisodiffres sealvia1 sealvia2 sealvia3 sealvia4 sealvia5 sealvia6 pillar solder seal glass thruvia inductor 
+[2026-11-18 20:44:28,851] [SUBPROCESS]    Scaled tech values by 2 / 1 to match internal grid scaling
+[2026-11-18 20:44:28,852] [SUBPROCESS]    Loading ihp-sg13g2 Device Generator Menu ...
+[2026-11-18 20:44:28,856] [SUBPROCESS]    Loading "Analog_Inverter/Layouts/Analog_Inverter_Layout__TOP/magic_CC/TOP_MAGIC_CC_Script.tcl" from command line.
+[2026-11-18 20:44:28,857] [SUBPROCESS]    Warning: Calma reading is not undoable!  I hope that's OK.
+[2026-11-18 20:44:28,857] [SUBPROCESS]    Library written using GDS-II Release 6.0
+[2026-11-18 20:44:28,857] [SUBPROCESS]    Library name: LIB
+[2026-11-18 20:44:28,857] [SUBPROCESS]    Reading "$$$CONTEXT_INFO$$$".
+[2026-11-18 20:44:28,858] [SUBPROCESS]    Reading "pmos".
+[2026-11-18 20:44:28,858] [SUBPROCESS]    Reading "nmos".
+[2026-11-18 20:44:28,858] [SUBPROCESS]    Reading "TOP".
+[2026-11-18 20:44:28,860] [SUBPROCESS]    Extracting TOP into /foss/designs/Analog_Inverter/Layouts/Analog_Inverter_Layout__TOP/magic_CC/TOP.ext:
+[2026-11-18 20:44:28,860] [SUBPROCESS]    Processing TOP
+[2026-11-18 20:44:28,860] [SUBPROCESS]    exttospice finished.
+[2026-11-18 20:44:28,863] [INFO]    MAGIC succeeded after 0.1464s
+[2026-11-18 20:44:28,865] [SUBPROCESS]    SPICE netlist saved at: Analog_Inverter/Layouts/Analog_Inverter_Layout__TOP/magic_CC/TOP.pex.spice
+[2026-11-18 20:44:28,866] [SUBPROCESS]    * NGSPICE file created from TOP.ext - technology: ihp-sg13g2
+
+.subckt TOP Out VCC VSS IN
+X0 Out IN VCC w_n62_96# sg13_lv_pmos ad=0.136p pd=1.48u as=0.136p ps=1.48u w=0.4u l=0.52u
+X1 Out IN VSS sub sg13_lv_nmos ad=0.136p pd=1.48u as=0.136p ps=1.48u w=0.4u l=0.52u
+C0 VCC IN 0.01388f
+C1 Out w_n62_96# 0.01691f
+C2 Out IN 0.04764f
+C3 Out VSS 0.01011f
+C4 VCC Out 0.01011f
+C5 w_n62_96# IN 0.07895f
+C6 VCC w_n62_96# 0.01306f
+C7 VSS IN 0.01402f
+C8 VSS sub 0.04722f
+C9 Out sub 0.17775f
+C10 VCC sub 0.06062f
+C11 IN sub 0.27738f
+.ends
+

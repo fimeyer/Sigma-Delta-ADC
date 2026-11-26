@@ -1,0 +1,25 @@
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {type=primitive
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+F {}
+E {}
+L 4 -110 0 -90 0 {}
+L 4 130 0 150 0 {}
+L 7 70 -40 70 -20 {}
+L 7 70 20 70 40 {}
+B 5 67.5 -42.5 72.5 -37.5 {name=Vdd dir=inout}
+B 5 -92.5 -2.5 -87.5 2.5 {name=Vin dir=in}
+B 5 147.5 -2.5 152.5 2.5 {name=Vout dir=out}
+B 5 67.5 37.5 72.5 42.5 {name=Vss dir=inout}
+P 4 5 130 0 -90 -70 -90 70 130 0 150 0 {}
+T {@INVERTER} -85.5 -6 0 0 0.3 0.3 {}
+T {@name} 155 -82 0 0 0.2 0.2 {}
+T {Vdd} 85 -54 0 1 0.2 0.2 {}
+T {Vin} -105 -14 0 0 0.2 0.2 {}
+T {Vout} 145 -14 0 1 0.2 0.2 {}
+T {Vss} 85 46 0 1 0.2 0.2 {}

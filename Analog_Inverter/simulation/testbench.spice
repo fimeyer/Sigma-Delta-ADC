@@ -1,0 +1,58 @@
+** sch_path: /foss/designs/Analog_Inverter/testbench.sch
+**.subckt testbench
+x1 Vdd v_in v_out Vss Analog_Inverter
+Vdd1 Vdd GND 1.5
+Vss Vss GND 0
+Vin v_in GND 3
+**** begin user architecture code
+
+
+*Vin v_in 0 dc 0 pulse(0 1.5 0 1n 1n 4n 10n)
+
+.control
+reset
+dc vin 0 1.5 0.01
+save all
+let VP = 1.5
+let vo_mid = VP/2
+let dvout = deriv(v(v_out))
+meas DC VSW find v(v_in) when v(v_out)=vo_mid
+meas DC VIL find v(v_in) WHEN dvout=-1 CROSS=1
+meas DC VIH find v(v_in) WHEN dvout=-1 CROSS=2
+meas DC VOL find v(v_out) WHEN dvout=-1 CROSS=2
+meas DC VOH find v(v_out) WHEN dvout=-1 CROSS=1
+echo VTC measurements
+print VSW
+print VIL
+print VIH
+print VOH
+print VOL
+echo
+*set filetype=binary
+write tb_inv_dc.raw v(v_in) v(v_out) dvout VSW VIL VIH VOL VOH
+
+set xfont=fixed
+plot v(v_out)
+plot v(v(dvout)
+.endc
+
+
+ .lib cornerMOSlv.lib mos_tt
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/Analog_Inverter/Analog_Inverter.sym # of pins=4
+** sym_path: /foss/designs/Analog_Inverter/Analog_Inverter.sym
+** sch_path: /foss/designs/Analog_Inverter/Analog_Inverter.sch
+.subckt Analog_Inverter Vdd Vin Vout Vss
+*.ipin Vin
+*.opin Vout
+*.iopin Vdd
+*.iopin Vss
+XM1 Vout Vin Vss Vss sg13_lv_nmos w=0.20u l=0.52u ng=1 m=1 mm_ok=1
+XMP1 Vout Vin Vdd Vdd sg13_lv_pmos w=0.40u l=0.52u ng=1 m=1 mm_ok=1
+.ends
+
+.GLOBAL GND
+.end
