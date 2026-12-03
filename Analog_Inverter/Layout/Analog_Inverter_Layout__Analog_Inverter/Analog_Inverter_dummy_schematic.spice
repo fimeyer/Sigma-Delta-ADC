@@ -1,0 +1,3 @@
+.subckt Analog_Inverter VDD VSS
+.ends
+.end

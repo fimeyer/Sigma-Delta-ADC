@@ -1,0 +1,57 @@
+[2026-11-18 21:14:28,757] [INFO]    GDS input file passed, running in LVS mode
+[2026-11-18 21:14:28,758] [INFO]    No explicit top cell specified, using top cell 'Analog_Inverter'
+[2026-11-18 21:14:28,759] [INFO]    LVS input schematic not specified (argument --schematic), using dummy schematic
+[2026-11-18 21:14:28,770] [SUBPROCESS]    Tool   Found    Effective range
+[2026-11-18 21:14:28,770] [SUBPROCESS]    MAGIC  8.3.685  >=8.3.679
+[2026-11-18 21:14:28,777] [INFO]    Calling MAGIC
+[2026-11-18 21:14:28,777] [SUBPROCESS]    magic -dnull -noconsole -rcfile /foss/pdks/ihp-sg13g2/libs.tech/magic/ihp-sg13g2.magicrc Analog_Inverter/Layout/Analog_Inverter_Layout__Analog_Inverter/magic_CC/Analog_Inverter_MAGIC_CC_Script.tcl, output file: Analog_Inverter/Layout/Analog_Inverter_Layout__Analog_Inverter/magic_CC/Analog_Inverter_MAGIC_CC_Output.txt
+[2026-11-18 21:14:28,786] [SUBPROCESS]    
+[2026-11-18 21:14:28,787] [SUBPROCESS]    Magic 8.3 revision 685 - Compiled on Thu Oct 15 02:29:39 PM CEST 2026.
+[2026-11-18 21:14:28,787] [SUBPROCESS]    Starting magic under Tcl interpreter
+[2026-11-18 21:14:28,788] [SUBPROCESS]    Using the terminal as the console.
+[2026-11-18 21:14:28,788] [SUBPROCESS]    WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=2048]
+[2026-11-18 21:14:28,788] [SUBPROCESS]    Using NULL graphics device.
+[2026-11-18 21:14:28,804] [SUBPROCESS]    Processing system .magicrc file
+[2026-11-18 21:14:28,809] [SUBPROCESS]    Switching to WIRING tool.
+[2026-11-18 21:14:28,810] [SUBPROCESS]    Switching to NETLIST tool.
+[2026-11-18 21:14:28,810] [SUBPROCESS]    Switching to PICK tool.
+[2026-11-18 21:14:28,810] [SUBPROCESS]    Switching to BOX tool.
+[2026-11-18 21:14:28,811] [SUBPROCESS]    Sourcing design .magicrc for technology ihp-sg13g2 ...
+[2026-11-18 21:14:28,811] [SUBPROCESS]    2 Magic internal units = 1 Lambda
+[2026-11-18 21:14:28,827] [SUBPROCESS]    Input style sg13g2(): scaleFactor=2, multiplier=2
+[2026-11-18 21:14:28,903] [SUBPROCESS]    The following types are not handled by extraction and will be treated as non-electrical types:
+[2026-11-18 21:14:28,903] [SUBPROCESS]        pblock sealcont difffill nemitter hvnemitter hvisodiffres sealvia1 sealvia2 sealvia3 sealvia4 sealvia5 sealvia6 pillar solder seal glass thruvia inductor 
+[2026-11-18 21:14:28,907] [SUBPROCESS]    Scaled tech values by 2 / 1 to match internal grid scaling
+[2026-11-18 21:14:28,907] [SUBPROCESS]    Loading ihp-sg13g2 Device Generator Menu ...
+[2026-11-18 21:14:28,909] [SUBPROCESS]    Loading "Analog_Inverter/Layout/Analog_Inverter_Layout__Analog_Inverter/magic_CC/Analog_Inverter_MAGIC_CC_Script.tcl" from command line.
+[2026-11-18 21:14:28,909] [SUBPROCESS]    Warning: Calma reading is not undoable!  I hope that's OK.
+[2026-11-18 21:14:28,910] [SUBPROCESS]    Library written using GDS-II Release 6.0
+[2026-11-18 21:14:28,910] [SUBPROCESS]    Library name: LIB
+[2026-11-18 21:14:28,910] [SUBPROCESS]    Reading "$$$CONTEXT_INFO$$$".
+[2026-11-18 21:14:28,911] [SUBPROCESS]    Reading "nmos".
+[2026-11-18 21:14:28,911] [SUBPROCESS]    Reading "pmos".
+[2026-11-18 21:14:28,911] [SUBPROCESS]    Reading "Analog_Inverter".
+[2026-11-18 21:14:28,912] [SUBPROCESS]    Extracting Analog_Inverter into /foss/designs/Analog_Inverter/Layout/Analog_Inverter_Layout__Analog_Inverter/magic_CC/Analog_Inverter.ext:
+[2026-11-18 21:14:28,912] [SUBPROCESS]    Processing Analog_Inverter
+[2026-11-18 21:14:28,912] [SUBPROCESS]    exttospice finished.
+[2026-11-18 21:14:28,915] [INFO]    MAGIC succeeded after 0.1366s
+[2026-11-18 21:14:28,916] [SUBPROCESS]    SPICE netlist saved at: Analog_Inverter/Layout/Analog_Inverter_Layout__Analog_Inverter/magic_CC/Analog_Inverter.pex.spice
+[2026-11-18 21:14:28,917] [SUBPROCESS]    * NGSPICE file created from Analog_Inverter.ext - technology: ihp-sg13g2
+
+.subckt Analog_Inverter Vdd Vout Vss Vin
+X0 Vout Vin Vdd w_n62_96# sg13_lv_pmos ad=0.136p pd=1.48u as=0.136p ps=1.48u w=0.4u l=0.52u
+X1 Vout Vin Vss sub sg13_lv_nmos ad=0.136p pd=1.48u as=0.136p ps=1.48u w=0.4u l=0.52u
+C0 Vdd Vout 0.01011f
+C1 w_n62_96# Vin 0.07895f
+C2 Vdd w_n62_96# 0.01306f
+C3 Vss Vin 0.01402f
+C4 Vdd Vin 0.01388f
+C5 Vout w_n62_96# 0.01691f
+C6 Vout Vin 0.04764f
+C7 Vout Vss 0.01011f
+C8 Vss sub 0.04722f
+C9 Vout sub 0.17775f
+C10 Vdd sub 0.06062f
+C11 Vin sub 0.27738f
+.ends
+

@@ -1,0 +1,30 @@
+timestamp 0
+version 8.3
+tech ihp-sg13g2
+style ngspice()
+scale 1000 1 0.5
+resistclasses 3000000 67000 110 88 88 88 88 18 11 7000 260000 1360000
+parameters sg13_lv_nmos l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sg13_lv_pmos l=l w=w a1=as p1=ps a2=ad p2=pd
+port "Vss" 7 14 -228 46 -148 m1
+port "Vout" 5 194 0 358 50 m1
+port "Vdd" 3 14 226 46 354 m1
+port "Vin" 9 -38 -2 172 52 p
+node "Vss" 0 47.2189 14 -228 m1 0 0 0 0 4480 344 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "Vout" 2 177.748 194 0 m1 0 0 0 0 19592 1140 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "Vdd" 1 60.6153 14 226 m1 0 0 0 0 6272 456 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "Vin" 0 277.38 -38 -2 p 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "w_n62_96#" 0 0 -62 96 nw 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+substrate "sub!" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "Vss" "w_n62_96#" 0.559301
+cap "Vss" "Vin" 14.0241
+cap "Vin" "w_n62_96#" 78.9483
+cap "Vss" "Vout" 10.1135
+cap "Vout" "w_n62_96#" 16.9145
+cap "Vout" "Vin" 47.6399
+cap "Vss" "Vdd" 1.94814
+cap "Vdd" "w_n62_96#" 13.0567
+cap "Vdd" "Vin" 13.8835
+cap "Vout" "Vdd" 10.1135
+device msubckt sg13_lv_nmos 68 -168 69 -167 l=104 w=80 "sub!" "Vin" 208 0 "Vss" 80 5440,296 "Vout" 80 5440,296
+device msubckt sg13_lv_pmos 68 158 69 159 l=104 w=80 "w_n62_96#" "Vin" 208 0 "Vdd" 80 5440,296 "Vout" 80 5440,296

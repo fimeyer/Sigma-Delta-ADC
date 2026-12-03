@@ -1,0 +1,18 @@
+* NGSPICE file created from Analog_Inverter.ext - technology: ihp-sg13g2
+
+.subckt Analog_Inverter Vdd Vout Vss Vin
+X0 Vout Vin Vdd w_n62_96# sg13_lv_pmos ad=0.136p pd=1.48u as=0.136p ps=1.48u w=0.4u l=0.52u
+X1 Vout Vin Vss sub sg13_lv_nmos ad=0.136p pd=1.48u as=0.136p ps=1.48u w=0.4u l=0.52u
+C0 Vdd Vout 0.01011f
+C1 w_n62_96# Vin 0.07895f
+C2 Vdd w_n62_96# 0.01306f
+C3 Vss Vin 0.01402f
+C4 Vdd Vin 0.01388f
+C5 Vout w_n62_96# 0.01691f
+C6 Vout Vin 0.04764f
+C7 Vout Vss 0.01011f
+C8 Vss sub 0.04722f
+C9 Vout sub 0.17775f
+C10 Vdd sub 0.06062f
+C11 Vin sub 0.27738f
+.ends
