@@ -4,7 +4,7 @@ fb = 1e3;
 vdd = 1.5;
 
 A = 0.5;
-C12 = 0.5;
+C12 = 0.5; % ratio of switched capacitor C1 and feedback capacitor c2 of opamp 
 
 
 N  = 2^18;
