@@ -1,5 +1,5 @@
 %% run_sdm1_uebung.m – Parameter, Simulink-Start & Auswertung (1. Ordnung, 1.5 V)
-clear; clc; close all;
+%clear; clc; close all;
 
 % 1. Systemparameter (1:1 passend für xschem/ngspice)
 Vdd    = 1.5;              % Versorgungsspannung [V]
@@ -9,19 +9,19 @@ Vref_n = 0.25;             % DAC-Pegel für Bit = 0
 a1     = 0.5;              % Kondensatorverhältnis C_S / C_I
 
 fs     = 1e6;              % Abtastfrequenz (1 MHz)
-fB     = 4e3;              % Nutzbandbreite (4 kHz)
-OSR    = fs / (2 * fB);    % OSR = 125
+fB     = 1e3;              % Nutzbandbreite (1 kHz)
+OSR    = fs / (2 * fB);    % OSR = 500
 Ts     = 1 / fs;
 
 % Coherent Sampling (4096 Samples = 4.1 ms -> später gut in ngspice simulierbar)
 N      = 2^12;
-cycles = 7;                % Primzahl -> fx = 1708.98 Hz (< 4 kHz)
+cycles = 3;                % Primzahl -> fx = 1708.98 Hz (< 4 kHz)
 fx     = cycles * fs / N;
 A      = 0.3;              % Amplitude um Vcm (0.45 V bis 1.05 V)
 T_stop = (N - 1) * Ts;
 
 % 2. Simulink-Modell starten
-modellname = 'sig_del_ord_one.slx';
+modellname = 'sd2.slx';
 out = sim(modellname, 'StopTime', num2str(T_stop, '%.10f'));
 
 y_sim  = out.y_out.Data(1:N).';
