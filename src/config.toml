@@ -1,0 +1,77 @@
+[sim]
+
+    [sim.settings]
+    fs = 1e6
+    fb = 1e3
+    vdd = 1.5
+    vcm = 0.75
+    vref_high = 1.25
+    vref_low = 0.25
+    seed = 1
+    analysis_mode = "nominal" # 1 if nominal analysis should be used, otherwise smoke settings will be applied
+    # tstop         = 0         # calculated by python skript
+
+
+    [sim.input]
+    f = 300 # 500 Hz
+    A = 0.4 # Amplitude [V]
+
+    [sim.capacitors]
+    cs1 = 1e-12  # first switched capacitor
+    ci1 = 2e-12  # feedback capacitor for first integrator
+    cs2 = 1e-12
+    ci2 = 2e-12
+
+
+[analysis]
+
+    [analysis.settings]
+    window         = "hann"
+    signal_bins    = 2         # +/- Bins um fin, die als Signal zaehlen
+    dc_bins        = 3         # Bins 0..2 ignorieren
+    harmonics      = 7
+
+    [analysis.smoke]
+    n_fft          = 16384
+    # n_settle       = 256        # measurement points not taken for fft at the beginning
+
+    [analysis.nominal]
+    n_fft          = 131072     # 2^17
+    # n_settle       = 256    
+
+
+[model]
+
+    [model.ideal_matlab]
+    engine = "matlab"
+    name = "sdm2_ideal"    # name of the file without file format (no .slx, etc)
+    path = "src/Matlab"
+    type = "ideal"
+
+    # [model.noise_matlab]
+    # engine = "matlab"
+    # name = "sdm2_noise"    # name of the file without file format (no .slx, etc)
+    # path = "src/Matlab"
+    # type = "noise"
+
+
+    [model.ideal_spice]
+    engine = "spice"
+    name = "sdm2_ideal"
+    path = "src/spice"
+    type = "ideal"
+
+    # [model.integrator_spice]
+    # engine = "ngspice"
+    # file = ""
+
+    # [model.comparator_spice]
+    # engine = "ngspice"
+    # file = ""
+
+    # [model.clk_tree_spice]
+    # engine = "ngspice"
+    # file = ""
+
+
+
