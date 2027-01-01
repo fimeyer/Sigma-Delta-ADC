@@ -17,7 +17,7 @@ Vcm = set.vcm; % common mode voltage
 vref_high = set.vref_high; % DAC high voltage level
 vref_low = set.vref_low; % DAC low voltage level
 seed = set.seed; % for randomized noise inputs to generate same noise every time
-tstop = set.tstop;
+tstop = config.sim.matlab.tstop;
 
 % Input parameters
 fx = sig.f; % frequency of input signal
@@ -47,9 +47,9 @@ for key = 1:numel(models)
 
     out = sim(model.name);
     
-    if isequal(out.y.Time, out.v.Time, out.x.Time)
-        T = table(out.x.Time, out.x.Data(:), out.y.Data(:), out.v.Data(:), ...
-        'VariableNames', {'time', 'x', 'y', 'v'});
+    if isequal(out.y1.Time, out.y2.Time, out.v.Time, out.x.Time)
+        T = table(out.x.Time, out.x.Data(:), out.y1.Data(:) , out.y2.Data(:) , out.v.Data(:), ...
+        'VariableNames', {'time', 'x', 'y1', 'y2', 'v'});
 
         writetable(T, fullfile(resultDir, ['mat_' model.name '.csv']))
     else

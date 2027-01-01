@@ -1,7 +1,13 @@
 Matlab/slprj/
-simple_model/slprj/sim/varcache/sdm1_simple/tmwinternal/simulink_cache.xml
-simple_model/slprj/sim/varcache/sdm1_simple/varInfo.mat
-simple_model/slprj/sim/varcache/sdm1_simple/checksumOfCache.mat
+slprj/sim/varcache/sdm1_simple/tmwinternal/simulink_cache.xml
+varcache/sdm1_simple/varInfo.mat
+checksumOfCache.mat
 simple_model/slprj/
 *.slxc
-simulations/
+*.csv
+*.json
+params.inc
+simulations/ 
+slprj/
+results/
+.$*

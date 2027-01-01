@@ -8,10 +8,8 @@
     vref_high = 1.25
     vref_low = 0.25
     seed = 1
-    analysis_mode = "nominal" # 1 if nominal analysis should be used, otherwise smoke settings will be applied
-    # tstop         = 0         # calculated by python skript
-
-
+    
+    
     [sim.input]
     f = 300 # 500 Hz
     A = 0.4 # Amplitude [V]
@@ -21,6 +19,10 @@
     ci1 = 2e-12  # feedback capacitor for first integrator
     cs2 = 1e-12
     ci2 = 2e-12
+
+    [sim.spice]
+    tmax = "10n"
+    sample_point = 0.9 
 
 
 [analysis]
@@ -32,12 +34,46 @@
     harmonics      = 7
 
     [analysis.smoke]
-    n_fft          = 16384
-    # n_settle       = 256        # measurement points not taken for fft at the beginning
+    n_fft_exp      = 17
+    n_settle       = 256        # measurement points not taken for fft at the beginning
 
     [analysis.nominal]
-    n_fft          = 131072     # 2^17
-    # n_settle       = 256    
+    n_fft_exp      = 19     
+    n_settle       = 256    
+    
+    [analysis.extended]
+    n_fft_exp      = 21     
+    n_settle       = 256  
+
+
+[spice_ideal]
+
+
+    [spice_ideal.switch]
+    vh_sw = 0.05     # hysterese 
+    ron_sw = 100
+    roff_sw = "100Meg"
+    [spice_ideal.comp]
+    # ideal comparator
+    c_comp = "10p" # sample and hold c for dac
+    [spice_ideal.clk]
+    t_rise = "2n"
+    t_fall = "2n"
+    phi1_delay = 0 # time until first high level
+    phi2_delay = "500n"
+    t_high = "480n"   # duration of high level without rising time
+    t_clk = "{1/fs}"
+
+[spice_real]
+
+    [spice_real.opamp]
+    test = 1
+
+    [spice_real.comp]
+    a = "b"
+
+    [spice_real.clk]    
+    t_rise = "5n"
 
 
 [model]
@@ -58,7 +94,7 @@
     [model.ideal_spice]
     engine = "spice"
     name = "sdm2_ideal"
-    path = "src/spice"
+    path = "src/spice/tb"
     type = "ideal"
 
     # [model.integrator_spice]
@@ -73,5 +109,14 @@
     # engine = "ngspice"
     # file = ""
 
+[docker]
+container = "iic-osic-tools_xserver_uid_{uid}"
 
+[users.finn]                              # Windows-Login-Name
+container = "iic-osic-tools_xserver"
 
+[users.max]                              # Windows-Login-Name
+container = "iic-osic-tools_xserver"
+
+[users.ehrlich]                              # Windows-Login-Name
+container = "iic-osic-tools_xserver"
